@@ -248,15 +248,29 @@
     return '<div class="codebox"><div class="muted" style="margin-bottom:6px">MÃ KHÁCH CỦA BẠN</div><div class="num" id="codenum" aria-label="Mã khách ' + esc(state.code.split('').join(' ')) + '">' + esc(state.code) + '</div>' +
       '<p style="margin:10px 0 0">Đọc mã này cho bạn đại sứ ở quầy Phúc Long để chơi vòng quay may mắn.</p></div>';
   }
+  function bindAgain() {
+    var b = document.getElementById('again');
+    if (!b) return;
+    b.onclick = function () {
+      clearDraft();
+      state.view = 'intro'; state.step = 0; state.ans = {}; state.errors = {}; state.order = {}; state.stepT = {};
+      state.nonce = ''; state.code = ''; state.consent = false; state.busy = false; state.msg = '';
+      render(); try { window.scrollTo(0, 0); } catch (e) {}
+    };
+  }
   function renderDone() {
     app.innerHTML = '<div class="hero" style="padding-bottom:22px"><img class="logo" src="assets/logo.png" alt="Phúc Long"><h1>Cảm ơn bạn!</h1><p>Bạn đã hoàn thành khảo sát.</p></div><div class="wrap">' + codeBlock() +
       '<div class="card" style="margin-top:14px"><p style="margin:0">Hãy chụp màn hình mã này để không bị mất. Mã chỉ dùng được một lần.</p></div>' +
-      '<p class="muted" style="text-align:center">Ủ Vị Tâm Giao · Nhóm 10 · Đại học Văn Lang</p></div>';
+      '<p class="muted" style="text-align:center">Ủ Vị Tâm Giao · Nhóm 10 · Đại học Văn Lang</p>' +
+      '<div style="text-align:center;margin-top:10px"><button class="btn ghost" id="again" type="button">Làm lại khảo sát (nhận mã mới)</button></div></div>';
+    bindAgain();
     PLBApi.banner();
   }
   function renderUnder18() {
     app.innerHTML = '<div class="hero" style="padding-bottom:22px"><img class="logo" src="assets/logo.png" alt="Phúc Long"><h1>Cảm ơn bạn!</h1><p>Vì bạn dưới 18 tuổi, nhóm sẽ không lưu câu trả lời của bạn. Bạn vẫn có mã quay quà.</p></div><div class="wrap">' + codeBlock() +
-      '<p class="muted" style="text-align:center">Đọc mã này cho bạn đại sứ để chơi vòng quay may mắn.</p></div>';
+      '<p class="muted" style="text-align:center">Đọc mã này cho bạn đại sứ để chơi vòng quay may mắn.</p>' +
+      '<div style="text-align:center;margin-top:10px"><button class="btn ghost" id="again" type="button">Làm lại khảo sát (nhận mã mới)</button></div></div>';
+    bindAgain();
     PLBApi.banner();
   }
 

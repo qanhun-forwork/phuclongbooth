@@ -17,6 +17,8 @@ BASE = f'http://127.0.0.1:{srv.server_address[1]}'
 
 def block_fonts(ctx):
     ctx.route(re.compile(r'https://fonts\.(googleapis|gstatic)\.com/.*'), lambda r: r.abort())
+    # luôn chạy demo: không bao giờ ghi vào Google Sheet thật
+    ctx.route(re.compile(r'.*/assets/config\.js.*'), lambda r: r.fulfill(status=200, content_type='application/javascript', body="window.PLB_CONFIG={API_URL:''};"))
 
 errors = []
 def watch(page, tag):
@@ -89,6 +91,10 @@ with sync_playwright() as p:
     page.reload(); page.wait_for_selector('#codenum'); assert page.inner_text('#codenum').strip() == code1
     print('ok  khảo sát → mã', code1)
 
+    # khách làm xong có thể làm lại: nút "Làm lại khảo sát" đưa về màn hình đầu, mã cũ vẫn hợp lệ
+    page.click('#again'); page.wait_for_selector('#start')
+    assert page.evaluate('localStorage.getItem("plb_draft_v1")') is None, 'làm lại phải xoá nháp/mã cũ trên máy'
+    print('ok  nút làm lại khảo sát')
     # mã thứ 2 và thứ 3 (dưới 18)
     page.evaluate('localStorage.removeItem("plb_draft_v1")')
     young = dict(GOOD); young['tuoi'] = 'duoi18'
