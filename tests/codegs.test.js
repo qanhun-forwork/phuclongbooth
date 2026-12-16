@@ -1,6 +1,6 @@
 // Chạy file Code.gs thật với SpreadsheetApp / LockService / ContentService giả để kiểm tra bộ chuyển Google Sheet.
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '../apps-script/Code.gs'), 'utf8').replace("var ADMIN_PASSWORD = 'DOI_MAT_KHAU';", "var ADMIN_PASSWORD = 'mk-test';");
+const src = fs.readFileSync(path.join(__dirname, '../apps-script/Code.gs'), 'utf8').replace("var ADMIN_PASSWORD = 'phuclong';", "var ADMIN_PASSWORD = 'mk-test';");
 const { goodAnswers } = require('./helpers.js');
 
 function makeBook() {

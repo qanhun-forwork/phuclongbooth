@@ -2,10 +2,10 @@
  * PHẦN GOOGLE APPS SCRIPT (cầu nối giữa PLB core và Google Sheet)
  * ====================================================================
  * ĐỔI HAI DÒNG DƯỚI TRƯỚC KHI DEPLOY:
- *   ADMIN_PASSWORD : mật khẩu vào trang admin (bắt buộc đổi, để nguyên sẽ khoá admin)
+ *   ADMIN_PASSWORD : mật khẩu vào trang admin
  *   STAFF_PIN      : PIN quầy cho iPad vòng quay. Để trống '' nếu không cần.
  */
-var ADMIN_PASSWORD = 'DOI_MAT_KHAU';
+var ADMIN_PASSWORD = 'phuclong';
 var STAFF_PIN = '';
 
 var WRITE_ACTIONS = { submit: 1, spin: 1, claim: 1, config: 1 };

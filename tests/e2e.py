@@ -7,6 +7,10 @@ OUT = os.environ.get('SHOTS', '/tmp/shots'); os.makedirs(OUT, exist_ok=True)
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def translate_path(self, path):  # giả lập cleanUrls của Vercel
+        base = path.split('?')[0]
+        if base in ('/minigame', '/admin'): path = base + '.html'
+        return super().translate_path(path)
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f'http://127.0.0.1:{srv.server_address[1]}'
@@ -100,7 +104,7 @@ with sync_playwright() as p:
     st = ctx.storage_state(); ipad.close()
     ipad = b.new_context(viewport={'width': 1180, 'height': 820}, storage_state=st); block_fonts(ipad)
     q = ipad.new_page(); watch(q, 'quay')
-    q.goto(BASE + '/quay.html'); q.wait_for_selector('#pad button')
+    q.goto(BASE + '/minigame'); q.wait_for_selector('#pad button')
     q.wait_for_timeout(400); q.screenshot(path=f'{OUT}/05_quay.png')
     for d in code1: q.click(f'#pad button[data-k="{d}"]')
     assert q.inner_text('#disp') == code1
@@ -119,8 +123,8 @@ with sync_playwright() as p:
 
     # admin
     a = ipad.new_page(); watch(a, 'admin')
-    a.goto(BASE + '/admin.html'); a.fill('#pw', 'sai'); a.click('#lg'); a.wait_for_selector('.err')
-    a.fill('#pw', 'demo'); a.click('#lg'); a.wait_for_selector('.kpi')
+    a.goto(BASE + '/admin'); a.fill('#pw', 'sai'); a.click('#lg'); a.wait_for_selector('.err')
+    a.fill('#pw', 'phuclong'); a.click('#lg'); a.wait_for_selector('.kpi')
     a.screenshot(path=f'{OUT}/07_admin_tong.png', full_page=True)
     assert a.inner_text('body').count('K1') > 0
     a.click('button[data-t="qua"]'); a.wait_for_selector('tr[data-i]')

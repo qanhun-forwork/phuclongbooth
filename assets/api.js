@@ -20,10 +20,10 @@
   function demoCall(payload) {
     var db = load(), res;
     if (payload.action === 'a_reset_demo') {
-      if (payload.password !== 'demo') res = { ok: false, error: 'sai_mat_khau', message: 'Mật khẩu demo là: demo' };
+      if (payload.password !== 'phuclong') res = { ok: false, error: 'sai_mat_khau', message: 'Mật khẩu không đúng.' };
       else { localStorage.removeItem(KEY); res = { ok: true }; }
     } else {
-      res = PLB.handle(demoStore(db), payload, { random: Math.random, adminPassword: 'demo', staffPin: '' });
+      res = PLB.handle(demoStore(db), payload, { random: Math.random, adminPassword: 'phuclong', staffPin: '' });
       save(db);
     }
     return new Promise(function (ok) { setTimeout(function () { ok(res); }, 250); });
@@ -54,11 +54,7 @@
       return attempt(0);
     },
     banner: function () {
-      if (!demo || document.querySelector('.demo-banner')) return;
-      var b = document.createElement('div');
-      b.className = 'demo-banner';
-      b.textContent = 'CHẾ ĐỘ DEMO · dữ liệu chỉ nằm trong trình duyệt này · mật khẩu admin: demo';
-      document.body.insertBefore(b, document.body.firstChild);
+      if (demo && window.console) console.warn('[phuclongbooth] API_URL đang trống: dữ liệu chỉ lưu trong trình duyệt này, chưa ghi vào Google Sheet.');
     }
   };
 })();

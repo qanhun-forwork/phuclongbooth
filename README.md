@@ -4,27 +4,27 @@ Website khảo sát sau trải nghiệm booth, mã khách 6 số, vòng quay may
 
 | Trang | Đường dẫn | Dùng cho |
 |---|---|---|
-| Khảo sát | `/index.html` (gắn vào mã QR ở quầy 4) | Khách điền bằng điện thoại, xong nhận mã 6 số |
-| Vòng quay | `/quay.html` | iPad ở quầy Phúc Long. Nhập mã khách, bấm QUAY. Không gắn link công khai |
-| Admin | `/admin.html` | Xem KPI, phiếu, sửa quà và số lượng, cấp mã thủ công, xuất CSV |
+| Khảo sát | `/` (gắn vào mã QR ở quầy 4) | Khách điền bằng điện thoại, xong nhận mã 6 số |
+| Vòng quay | `/minigame` | iPad ở quầy Phúc Long. Nhập mã khách, bấm QUAY. Không gắn link công khai |
+| Admin | `/admin` | Xem KPI, phiếu, sửa quà và số lượng, cấp mã thủ công, xuất CSV |
 
-Mã QR có thể thêm `?src=ten` để biết khách vào từ mã nào, ví dụ `/index.html?src=quay4`.
+Mã QR có thể thêm `?src=ten` để biết khách vào từ mã nào, ví dụ `/?src=quay4`.
 
 ## Cài đặt (một lần, khoảng 10 phút)
 
-Dữ liệu lưu trong Google Sheet của bạn, qua một Google Apps Script. Website trên GitHub Pages chỉ là giao diện.
+Dữ liệu lưu trong Google Sheet của bạn, qua một Google Apps Script. Website (Vercel) chỉ là giao diện. `vercel.json` bật đường dẫn gọn `/minigame` và `/admin`.
 
 1. Tạo Google Sheet mới (tên tuỳ ý, ví dụ "Phuc Long booth - du lieu").
 2. Vào **Tiện ích mở rộng → Apps Script**. Xoá code mẫu, dán toàn bộ nội dung file `apps-script/Code.gs`.
-3. Ở đầu file, đổi `ADMIN_PASSWORD` thành mật khẩu của bạn (bắt buộc, để nguyên thì admin bị khoá). Nếu muốn iPad cần PIN, đặt `STAFF_PIN = '1234'`.
+3. Ở đầu file, `ADMIN_PASSWORD` đang là `phuclong`. Đổi nếu muốn. Nếu muốn iPad cần PIN, đặt `STAFF_PIN = '1234'`.
 4. Chọn hàm `setup` rồi bấm **Chạy**, cấp quyền khi Google hỏi. Hàm này tạo 6 tab (KhaoSat, MaKhach, QuaTang, VongQuay, CaiDat, NhatKy) và nạp 4 ô quà mặc định.
 5. **Triển khai → Tạo bản triển khai mới → Loại: Ứng dụng web**. Thực thi với tư cách: **Tôi**. Ai có quyền truy cập: **Bất kỳ ai**. Sao chép URL kết thúc bằng `/exec`.
 6. Mở `assets/config.js`, dán URL vào `API_URL`, commit và push. Sau vài phút website cập nhật.
-7. Mở `/admin.html`, đăng nhập, vào tab "Quà & vòng quay" kiểm tra số lượng.
+7. Mở `/admin`, đăng nhập, vào tab "Quà & vòng quay" kiểm tra số lượng.
 
 Nếu sửa Code.gs sau này, phải chọn **Triển khai → Quản lý bản triển khai → Sửa → Phiên bản mới** thì thay đổi mới có hiệu lực.
 
-Khi `API_URL` còn trống, website chạy **chế độ demo** (dữ liệu chỉ nằm trong trình duyệt, mật khẩu admin là `demo`). Dùng để xem thử, không dùng cho sự kiện thật.
+Khi `API_URL` còn trống, website chạy **chế độ demo** (dữ liệu chỉ nằm trong trình duyệt, không có thanh báo). Chỉ để xem thử, không dùng cho sự kiện thật.
 
 ## Vòng quay hoạt động thế nào
 
