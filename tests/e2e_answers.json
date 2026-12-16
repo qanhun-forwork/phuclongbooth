@@ -1,0 +1,109 @@
+{
+ "tom": "Phúc Long",
+ "tuoi": "t18_22",
+ "gioi_tinh": "nu",
+ "nghe_nghiep": "sv_vlu",
+ "di_cung": "mot_minh",
+ "biet_pl": "rat_ro",
+ "tan_suat": "tuan",
+ "da_mua": [
+  "phuclong"
+ ],
+ "quan_nhat": "phuclong",
+ "khu_dau": "cham_ngui",
+ "khu_di": [
+  "cham_ngui",
+  "u",
+  "nem",
+  "giao"
+ ],
+ "hoat_dong": [
+  "cham",
+  "ngui",
+  "xem_u",
+  "uong"
+ ],
+ "tra_duoc_moi": "o_long",
+ "uong_thu": "het",
+ "thoi_luong": "qua_nhanh",
+ "cho_doi": "khong",
+ "k1_ke_lai": "Trà ngon cần thời gian ủ, tâm giao cũng vậy nhé.",
+ "thong_diep": "dung",
+ "tam_giao": "dung",
+ "cau_nho": [
+  "ch_u",
+  "ch_ngum"
+ ],
+ "nho_nhat": "ch_u",
+ "k2_khac": "Trà được ủ bằng tay chậm rãi, thấy người pha.",
+ "cach_lam": "u_tay",
+ "dau_hieu": [
+  "thay_pha"
+ ],
+ "khac_dt": "khac_nhieu",
+ "cn": {
+  "am_ap": 5,
+  "khac_biet": 4,
+  "dang_nho": 5,
+  "nv_than_thien": 3,
+  "thoi_gian_ok": 4,
+  "de_hieu": 5,
+  "dep": 3,
+  "dang_tin": 4,
+  "hop_pl": 5,
+  "to_mo": 3,
+  "ru_ban": 5,
+  "sach_se": 5,
+  "di_ung": 3,
+  "minh_bach": 4,
+  "gai": 1
+ },
+ "nps_pl": 9,
+ "nps_gian": 9,
+ "cam_xuc": [
+  "am_ap"
+ ],
+ "giac_quan": "thi_giac",
+ "f_thich": {
+  "cham_ngui": 3,
+  "u": 4,
+  "nem": 5,
+  "giao": 3,
+  "gai": 1
+ },
+ "f_de_hieu": {
+  "cham_ngui": 3,
+  "u": 4,
+  "nem": 5,
+  "giao": 3
+ },
+ "khu_thich_nhat": "cham_ngui",
+ "khu_kho_hieu": "cham_ngui",
+ "khu_keo_dai": "cham_ngui",
+ "khu_rut_ngan": "cham_ngui",
+ "khoanh_khac": "",
+ "doi_pl": "gan_hon",
+ "thuoc_tinh": {
+  "truyen_thong": 3,
+  "thu_cong": 4,
+  "gan_gui": 5,
+  "hien_dai": 3,
+  "chat_luong": 4,
+  "dang_gia": 5
+ },
+ "y_dinh_ghe": "chac_chan",
+ "y_dinh_thu": [
+  "o_long"
+ ],
+ "tra_them": "khong",
+ "chia_se": [
+  "tiktok"
+ ],
+ "thich_nhat": "Trà ngon cần thời gian ủ, tâm giao cũng vậy nhé.",
+ "cai_thien": "Trà ngon cần thời gian ủ, tâm giao cũng vậy nhé.",
+ "kho_chiu": [
+  "dong"
+ ],
+ "cho_phep_trich": "co",
+ "ghi_chu": ""
+}

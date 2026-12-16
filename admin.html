@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Phúc Long booth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .top { background: var(--gd); color: var(--cream); padding: 12px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 30; }
+  .top h1 { color: var(--cream); font-size: 20px; margin: 0; flex: 1; }
+  .tabs { display: flex; gap: 4px; padding: 10px 18px 0; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: #fff; }
+  .tabs button { border: 0; background: transparent; padding: 10px 14px; font-weight: 600; color: var(--mut); cursor: pointer; border-bottom: 3px solid transparent; font-size: 14px; }
+  .tabs button.on { color: var(--g); border-bottom-color: var(--g); }
+  .main { padding: 18px; max-width: 1300px; margin: 0 auto; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .kpi .n { font-size: 28px; font-weight: 700; font-family: 'Lora', serif; color: var(--gd); }
+  .kpi .l { font-size: 13px; color: var(--mut); }
+  .kpi .f { font-size: 12px; color: var(--mut); margin-top: 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  .row > * { flex: none; }
+  label.f { display: block; font-size: 13px; color: var(--mut); margin-bottom: 4px; }
+  table.t input[type=text], table.t input[type=number] { padding: 6px 8px; border-radius: 8px; min-width: 70px; }
+  table.t input[type=color] { width: 44px; height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+  .login { max-width: 360px; margin: 14vh auto; }
+  .bar2 { height: 10px; background: #e6e9dc; border-radius: 99px; overflow: hidden; min-width: 120px; }
+  .bar2 > i { display: block; height: 100%; background: var(--g); }
+  details.q { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  details.q summary { cursor: pointer; font-weight: 600; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--gd); color: #fff; padding: 10px 18px; border-radius: 99px; z-index: 99; font-size: 14px; }
+  .toast.err { background: var(--err); }
+  .hide { display: none !important; }
+  pre.js { background: #f0f2e8; padding: 10px; border-radius: 8px; overflow: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="assets/config.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/wheel.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
