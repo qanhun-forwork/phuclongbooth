@@ -1,5 +1,1 @@
-// Dán địa chỉ Web app của Google Apps Script vào API_URL sau khi deploy (xem README.md).
-// Để trống '' thì website chạy chế độ DEMO: dữ liệu chỉ lưu trong trình duyệt, KHÔNG dùng cho sự kiện thật.
-window.PLB_CONFIG = {
-  API_URL: ''
-};
+window.PLB_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxZZxp1uwaRUcvXlBvL_ow4P885qSqqMt0TFurLwEpWjr1dLX8-qhllBWEhTb_oubmTIQ/exec' };
