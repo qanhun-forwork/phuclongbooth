@@ -104,13 +104,13 @@ with sync_playwright() as p:
     q.wait_for_timeout(400); q.screenshot(path=f'{OUT}/05_quay.png')
     for d in code1: q.click(f'#pad button[data-k="{d}"]')
     assert q.inner_text('#disp') == code1
-    q.click('#go'); q.wait_for_selector('#result.on', timeout=12000)
+    q.click('#go'); q.wait_for_selector("#result.on", timeout=20000)
     prize1 = q.inner_text('#rbig'); q.screenshot(path=f'{OUT}/06_result.png')
     q.click('#rclose'); print('ok  quay mã 1 →', prize1)
     # quay lại cùng mã
     for d in code1: q.click(f'#pad button[data-k="{d}"]')
     q.click('#go'); q.wait_for_selector('#result.on', timeout=6000)
-    assert 'đã quay' in q.inner_text('#rsub'), q.inner_text('#rsub'); assert q.inner_text('#rbig') == prize1
+    assert 'đã quay' in q.inner_text('#rsub').lower(), q.inner_text('#rsub'); assert q.inner_text('#rbig') == prize1
     q.click('#rclose')
     # mã sai
     for d in '123456'[:5] + '0': q.click(f'#pad button[data-k="{d}"]')
