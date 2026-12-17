@@ -10,6 +10,8 @@ Website khảo sát sau trải nghiệm booth, mã khách 6 số, vòng quay may
 
 Mã QR có thể thêm `?src=ten` để biết khách vào từ mã nào, ví dụ `/?src=quay4`.
 
+Trang `/minigame` có sẵn một mã QR ở góc trái dưới (iPad dọc: góc trái trên) dẫn tới trang khảo sát, cho khách chưa có mã quét ngay tại quầy. Chạm vào để phóng to. Mã tự lấy tên miền đang chạy và gắn `?src=minigame`. Muốn trỏ tới địa chỉ khác, thêm `SURVEY_URL: 'https://...'` vào `assets/config.js`.
+
 ## Cài đặt (một lần, khoảng 10 phút)
 
 Dữ liệu lưu trong Google Sheet của bạn, qua một Google Apps Script. Website (Vercel) chỉ là giao diện. `vercel.json` bật đường dẫn gọn `/minigame` và `/admin`.

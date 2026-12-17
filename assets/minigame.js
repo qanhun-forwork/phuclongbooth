@@ -16,7 +16,7 @@
     msg('', ''); show();
   };
   document.addEventListener('keydown', function (e) {
-    if (busy || $('result').classList.contains('on') || document.activeElement === $('pin')) return;
+    if (busy || $('result').classList.contains('on') || document.activeElement === $('pin') || (window.PLBSurveyQR && PLBSurveyQR.isOpen())) return;
     if (/^\d$/.test(e.key) && code.length < 6) { code += e.key; msg('', ''); show(); }
     else if (e.key === 'Backspace') { code = code.slice(0, -1); show(); }
     else if (e.key === 'Enter' && code) go();
