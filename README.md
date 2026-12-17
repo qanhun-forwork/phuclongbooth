@@ -7,6 +7,7 @@ Website khảo sát sau trải nghiệm booth, mã khách 6 số, vòng quay may
 | Khảo sát | `/` (gắn vào mã QR ở quầy 4) | Khách điền bằng điện thoại, xong nhận mã 6 số |
 | Vòng quay | `/minigame` | iPad ở quầy Phúc Long. Nhập mã khách, bấm QUAY. Không gắn link công khai |
 | Admin | `/admin` | Xem KPI, phiếu, sửa quà và số lượng, cấp mã thủ công, xuất CSV |
+| Tài liệu | `/tailieu` | Trang chỉ có tệp và nút tải về. Tệp nằm trong `files/`. Thêm tệp mới: chép vào `files/`, thêm một khối `.file` trong `tailieu.html`, sửa dòng "Cập nhật lần cuối" |
 
 Mã QR có thể thêm `?src=ten` để biết khách vào từ mã nào, ví dụ `/?src=quay4`.
 
