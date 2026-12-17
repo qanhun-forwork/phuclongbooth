@@ -112,6 +112,12 @@ with sync_playwright() as p:
     q = ipad.new_page(); watch(q, 'quay')
     q.goto(BASE + '/minigame'); q.wait_for_selector('#pad button')
     q.wait_for_timeout(400); q.screenshot(path=f'{OUT}/05_quay.png')
+    # mã QR tới trang khảo sát
+    assert q.evaluate('PLBSurveyQR.url') == BASE + '/?src=minigame'
+    assert q.query_selector('#qrsmall svg path')
+    q.click('#qrbox'); q.wait_for_selector('#qrbig.on'); q.screenshot(path=f'{OUT}/05b_qr.png')
+    q.keyboard.press('1'); assert q.inner_text('#disp') != '1'  # đang mở QR thì không nhận phím số
+    q.click('#qrclose'); assert not q.is_visible('#qrbig'); print('ok  mã QR khảo sát')
     for d in code1: q.click(f'#pad button[data-k="{d}"]')
     assert q.inner_text('#disp') == code1
     q.click('#go'); q.wait_for_selector("#result.on", timeout=20000)
