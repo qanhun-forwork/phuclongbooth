@@ -36,7 +36,7 @@ var PLB = (function () {
     ten: 'Ủ Vị Tâm Giao',
     thuong_hieu: 'Phúc Long',
     nhom: 'Nhóm 2',
-    lop: '261_71BRAN40442 · ĐH Văn Lang',
+    lop: '261_71BRAN40442_05 · ĐH Văn Lang',
     ngay: '17/12/2026'
   };
 
