@@ -57,7 +57,7 @@
       '<div class="wrap">' +
       '<div class="card"><h2>Trước khi bắt đầu</h2>' +
       '<div class="perks"><span>Khoảng 8–12 phút</span><span>Ẩn danh</span><span>Nhận mã quay quà</span></div>' +
-      '<p class="muted" style="margin-top:0">Khảo sát này là hoạt động học tập của nhóm sinh viên (Nhóm 2, lớp 261_71BRAN40442, Đại học Văn Lang), không phải khảo sát chính thức của Phúc Long. ' +
+      '<p class="muted" style="margin-top:0">Khảo sát này là hoạt động học tập của nhóm sinh viên (Nhóm 2, lớp 261_71BRAN40442_05, Đại học Văn Lang), không phải khảo sát chính thức của Phúc Long. ' +
       'Nhóm không hỏi tên, số điện thoại hay email. Câu trả lời chỉ dùng để viết báo cáo môn học.</p>' +
       '<p class="muted">Vui lòng trả lời thật lòng, kể cả khi điều đó không dễ nghe. Có vài câu kiểm tra trí nhớ, nên bạn hãy nhớ lại thật kỹ.</p>' +
       '<label class="checkrow"><input type="checkbox" id="consent"' + (state.consent ? ' checked' : '') + '><span>Mình đồng ý để nhóm dùng câu trả lời ẩn danh này cho báo cáo môn học. Nếu mình dưới 18 tuổi, nhóm sẽ không lưu câu trả lời của mình.</span></label>' +
