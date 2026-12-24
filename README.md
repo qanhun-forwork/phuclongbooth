@@ -1,4 +1,4 @@
-# Phúc Long booth · Ủ Vị Tâm Giao (Nhóm 10, ĐH Văn Lang)
+# Phúc Long booth · Ủ Vị Tâm Giao (Nhóm 2, ĐH Văn Lang)
 
 Website khảo sát sau trải nghiệm booth, mã khách 6 số, vòng quay may mắn cho iPad và trang admin.
 

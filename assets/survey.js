@@ -57,7 +57,7 @@
       '<div class="wrap">' +
       '<div class="card"><h2>Trước khi bắt đầu</h2>' +
       '<div class="perks"><span>Khoảng 8–12 phút</span><span>Ẩn danh</span><span>Nhận mã quay quà</span></div>' +
-      '<p class="muted" style="margin-top:0">Khảo sát này là hoạt động học tập của nhóm sinh viên (Nhóm 10, lớp 261_71BRAN40442, Đại học Văn Lang), không phải khảo sát chính thức của Phúc Long. ' +
+      '<p class="muted" style="margin-top:0">Khảo sát này là hoạt động học tập của nhóm sinh viên (Nhóm 2, lớp 261_71BRAN40442, Đại học Văn Lang), không phải khảo sát chính thức của Phúc Long. ' +
       'Nhóm không hỏi tên, số điện thoại hay email. Câu trả lời chỉ dùng để viết báo cáo môn học.</p>' +
       '<p class="muted">Vui lòng trả lời thật lòng, kể cả khi điều đó không dễ nghe. Có vài câu kiểm tra trí nhớ, nên bạn hãy nhớ lại thật kỹ.</p>' +
       '<label class="checkrow"><input type="checkbox" id="consent"' + (state.consent ? ' checked' : '') + '><span>Mình đồng ý để nhóm dùng câu trả lời ẩn danh này cho báo cáo môn học. Nếu mình dưới 18 tuổi, nhóm sẽ không lưu câu trả lời của mình.</span></label>' +
@@ -261,7 +261,7 @@
   function renderDone() {
     app.innerHTML = '<div class="hero" style="padding-bottom:22px"><img class="logo" src="assets/logo.png" alt="Phúc Long"><h1>Cảm ơn bạn!</h1><p>Bạn đã hoàn thành khảo sát.</p></div><div class="wrap">' + codeBlock() +
       '<div class="card" style="margin-top:14px"><p style="margin:0">Hãy chụp màn hình mã này để không bị mất. Mã chỉ dùng được một lần.</p></div>' +
-      '<p class="muted" style="text-align:center">Ủ Vị Tâm Giao · Nhóm 10 · Đại học Văn Lang</p>' +
+      '<p class="muted" style="text-align:center">Ủ Vị Tâm Giao · Nhóm 2 · Đại học Văn Lang</p>' +
       '<div style="text-align:center;margin-top:10px"><button class="btn ghost" id="again" type="button">Làm lại khảo sát (nhận mã mới)</button></div></div>';
     bindAgain();
     PLBApi.banner();
